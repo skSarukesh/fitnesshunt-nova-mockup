@@ -53,9 +53,10 @@
     .feature i, .thumb { width: 42px; height: 42px; border-radius: 12px; background: var(--raised) center/cover no-repeat; flex: none; display: grid; place-items: center; color: var(--accent); }
     .feature strong, .card strong, .choice strong, .classcard strong { display: block; font-size: 16px; }
     .feature span, .card span, .choice span, .classcard span { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; }
-    .primary, .ghost {
+    .primary, .ghost, .download {
       width: 100%; min-height: 52px; border-radius: 16px; font-weight: 700; margin-top: 12px; border: 0;
     }
+    .download { display: grid; place-items: center; text-decoration: none; background: var(--raised); color: var(--text); }
     .primary { background: var(--accent); color: var(--on-accent); }
     body[data-theme="nova"] .primary { background: linear-gradient(90deg, var(--accent), var(--accent-end)); }
     .ghost { background: var(--raised); color: var(--text); }
@@ -176,7 +177,7 @@
     function lockup() { return '<div class="lockup"><p class="wordmark">FitnessHunt</p><div class="nova-word">Nova</div></div>'; }
     function splash() { return '<div class="splash">' + lockup() + "</div>"; }
     function welcome() {
-      return '<div class="welcome-plain">' + lockup() + '<p class="tag">Your club, ready when you are.</p><div class="actions"><button class="primary" type="button" data-go="phone">Member login</button><button class="ghost" type="button" data-go="staff">Staff entry</button><p class="note">Demo number 9845011220. Code 123456.</p></div></div>';
+      return '<div class="welcome-plain">' + lockup() + '<p class="tag">Your club, ready when you are.</p><div class="actions"><button class="primary" type="button" data-go="phone">Member login</button><button class="ghost" type="button" data-go="staff">Staff entry</button><a class="download" href="downloads/FitnessHunt-Nova.apk" download>Download Android app</a><p class="note">Demo number 9845011220. Code 123456.</p></div></div>';
     }
     function phone() {
       return header("Member login", { back: true }) + '<div class="body"><div class="hero" style="background-image:url(assets/photos/entrance.jpg)"><h2>Member login</h2><p class="sub">Use the mobile number on your membership.</p></div>' +

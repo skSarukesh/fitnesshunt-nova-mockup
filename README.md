@@ -2,25 +2,28 @@
 
 This is a clickable mockup of the FitnessHunt Nova member and staff app. It uses the Studio Bright Citron look, with Nova Deep Green available after sign-in. It is a demo, not the live product.
 
-## Open it on a phone
+## Open it
 
-The review build is on the `review/studio-first` branch. GitHub Pages still shows the older main version until that review is approved.
+Send friends this link: https://sksarukesh.github.io/fitnesshunt-nova-mockup/
 
-To try this build, clone or download the review branch, then serve the folder.
+The files are also on GitHub: https://github.com/skSarukesh/fitnesshunt-nova-mockup
 
 **iPhone**
-1. Open the local or shared link in Safari.
+1. Open the link in Safari.
 2. Wait for the FitnessHunt Nova mark, then tap Member login.
 3. Use mobile number `9845011220` and code `123456`.
+
+**Laptop**
+1. Open the same link in Chrome, Edge, or Safari.
+2. Use the same demo login.
 
 **Android**
-1. Open the local or shared link in Chrome.
-2. Wait for the FitnessHunt Nova mark, then tap Member login.
-3. Use mobile number `9845011220` and code `123456`.
+1. Open the link in Chrome.
+2. Tap Download Android app.
+3. Open the downloaded APK and allow install from this source if Android asks.
+4. Open FitnessHunt Nova and use the same demo login.
 
-A downloaded file is the backup. Keep the `fonts` and `assets` folders next to `index.html`.
-
-On iPhone, a downloaded HTML file usually will not run as an app. Serve the folder and open the link in Safari.
+The Android app is a demo wrapper around this mockup. It is not the Play Store product.
 
 ## Demo login
 
