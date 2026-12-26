@@ -3,222 +3,142 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f7f5f2" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#101412" />
   <title>FitnessHunt Nova</title>
   <style>
-    @font-face { font-family: "Manrope"; src: url("fonts/Manrope.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
-    @font-face { font-family: "DM Sans"; src: url("fonts/DMSans.ttf") format("truetype"); font-weight: 400 600; font-display: swap; }
-    :root {
-      --canvas: #f7f5f2;
-      --surface: #ffffff;
-      --ember: #aa3c13;
-      --ember-ink: #fff8f4;
-      --text: #24201b;
-      --muted: #60544b;
-      --line: #e6dfd6;
-      --chip: #f3e4d8;
-      --soft: #f6ebe3;
-      --ok: #1e6b43;
-      --bad: #8e2f2a;
-      --desk: #f7f5f2;
+    @font-face { font-family: "Onest"; src: url("fonts/Onest.ttf") format("truetype"); font-weight: 500 700; font-display: swap; }
+    @font-face { font-family: "Hanken Grotesk"; src: url("fonts/HankenGrotesk.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+    :root, body[data-theme="studio"] {
+      --canvas: #101412; --surface: #1B231E; --raised: #263129; --text: #F5F7F2; --muted: #B5C0B6;
+      --border: #35433A; --accent: #BAF65B; --accent-end: #78D83C; --on-accent: #101412;
+      --ok: #70D99A; --warn: #F4BE62; --bad: #F28B82;
+    }
+    body[data-theme="nova"] {
+      --canvas: #0D1713; --surface: #182821; --raised: #21372B; --text: #F1F7F3; --muted: #B3C7BB;
+      --border: #355044; --accent: #246B43; --accent-end: #38895A; --on-accent: #FFFFFF;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
-    body {
-      background: var(--desk);
-      color: var(--text);
-      font-family: "DM Sans", "Segoe UI", sans-serif;
-      font-variant-numeric: tabular-nums;
-      caret-color: var(--ember);
-    }
-    ::selection { background: var(--ember); color: var(--ember-ink); }
-    button, input, textarea { font: inherit; }
+    html, body { margin: 0; min-height: 100%; }
+    body { background: var(--canvas); color: var(--text); font-family: "Hanken Grotesk", sans-serif; caret-color: var(--accent); }
+    ::selection { background: var(--accent); color: var(--on-accent); }
+    * { scrollbar-color: var(--border) var(--canvas); }
+    button, input, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; }
-    button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-    #shell { height: 100dvh; display: flex; justify-content: center; }
-    #app {
-      width: min(430px, 100%);
-      height: 100dvh;
-      background: var(--canvas);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    @media (min-width: 560px) {
-      body { background: #1c1916; }
-      #shell { align-items: center; padding: 24px; }
-      #app {
-        width: 390px;
-        height: min(844px, calc(100dvh - 48px));
-        border: 10px solid #111;
-        border-radius: 36px;
-        overflow: hidden;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
-      }
-    }
-    .top {
-      padding: calc(14px + env(safe-area-inset-top)) 16px 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 56px;
-      flex: none;
-    }
-    .top h1 {
-      margin: 0;
-      font-family: Manrope, sans-serif;
-      font-size: 28px;
-      line-height: 32px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-    .back, .iconbtn {
-      width: 44px; height: 44px; border: 0; border-radius: 14px;
-      background: var(--surface); color: var(--text);
-      display: grid; place-items: center; flex: none;
-      box-shadow: 0 1px 0 rgba(36, 32, 27, 0.04);
-    }
+    button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #app { min-height: 100dvh; display: flex; flex-direction: column; }
+    #app:has(.tabs) .body { padding-bottom: 96px; }
+    .top { display: flex; align-items: center; gap: 10px; padding: calc(12px + env(safe-area-inset-top)) 16px 8px; }
+    .top h1, .display { font-family: Onest, sans-serif; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+    .top h1 { font-size: 22px; }
+    .back, .iconbtn { width: 44px; height: 44px; border: 0; border-radius: 14px; background: var(--surface); color: var(--text); display: grid; place-items: center; }
     .grow { flex: 1; }
-    .body { flex: 1; min-height: 0; overflow: auto; padding: 4px 16px 20px; }
-    .sub { margin: 4px 0 0; color: var(--muted); font-size: 15px; line-height: 21px; }
-    .hero {
-      margin: 8px 0 16px;
-      height: 280px;
-      border-radius: 24px;
-      background: #1c1916 center/cover no-repeat;
-      position: relative;
-      overflow: hidden;
+    .body { flex: 1; padding: 8px 16px 20px; }
+    .sub { margin: 6px 0 0; color: var(--muted); font-size: 15px; line-height: 21px; }
+    .splash, .welcome-plain { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 20px; text-align: center; }
+    .lockup { display: flex; flex-direction: column; align-items: center; }
+    .wordmark { font-family: Onest, sans-serif; font-weight: 700; letter-spacing: -0.04em; margin: 0; line-height: 0.95; }
+    .splash .wordmark { font-size: 42px; }
+    .welcome-plain .wordmark { font-size: 48px; }
+    .nova-word { margin-top: 10px; color: var(--accent); font-family: Onest, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.34em; text-transform: uppercase; }
+    .welcome-plain .tag { color: var(--muted); margin: 18px 0 0; font-size: 17px; line-height: 24px; max-width: 28ch; }
+    .welcome-plain .actions { width: min(420px, 100%); margin-top: 36px; }
+    .splash .lockup { animation: rise 700ms cubic-bezier(.16,1,.3,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .splash .lockup { animation: none; } }
+    .feature, .card, .choice, .classcard {
+      width: 100%; text-align: left; border: 1px solid var(--border); background: var(--surface);
+      border-radius: 16px; padding: 14px; margin-top: 10px; color: var(--text);
     }
-    .hero::after {
-      content: "";
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(20,16,14,.08), rgba(20,16,14,.62));
+    .feature { display: flex; gap: 12px; align-items: center; }
+    .feature i, .thumb { width: 42px; height: 42px; border-radius: 12px; background: var(--raised) center/cover no-repeat; flex: none; display: grid; place-items: center; color: var(--accent); }
+    .feature strong, .card strong, .choice strong, .classcard strong { display: block; font-size: 16px; }
+    .feature span, .card span, .choice span, .classcard span { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; }
+    .primary, .ghost, .download {
+      width: 100%; min-height: 52px; border-radius: 16px; font-weight: 700; margin-top: 12px; border: 0;
     }
-    .hero div { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; color: #fff8f4; }
-    .hero strong { display: block; font-family: Manrope, sans-serif; font-size: 28px; letter-spacing: -0.03em; }
-    .hero span { display: block; margin-top: 4px; font-size: 14px; color: #f3e4d8; }
-    .member {
-      margin-top: 12px;
-      background: var(--surface);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 10px 24px rgba(36, 32, 27, 0.08);
-    }
-    .member .photo {
-      height: 132px;
-      background: #1c1916 center/cover no-repeat;
-      position: relative;
-    }
-    .chip {
-      display: inline-flex; align-items: center;
-      height: 26px; padding: 0 10px; border-radius: 999px;
-      background: var(--chip); color: var(--ember);
-      font-size: 12px; font-weight: 600;
-    }
-    .member .photo .chip { position: absolute; top: 12px; left: 12px; background: #fff; }
-    .member .pad { padding: 14px 16px 16px; }
-    .member .branch { margin: 0; color: var(--muted); font-size: 13px; }
-    .member h2 { margin: 4px 0 0; font-family: Manrope, sans-serif; font-size: 22px; line-height: 26px; font-weight: 700; letter-spacing: -0.03em; }
-    .facts { display: flex; justify-content: space-between; margin-top: 12px; color: var(--muted); font-size: 14px; }
-    .primary, .ghost, .soft {
-      width: 100%; height: 50px; border-radius: 999px; font-size: 16px; font-weight: 600; margin-top: 12px;
-    }
-    .primary { border: 0; background: var(--ember); color: var(--ember-ink); }
-    .ghost { border: 1px solid var(--line); background: var(--surface); color: var(--text); }
-    .soft { border: 0; background: var(--soft); color: var(--ember); }
-    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .pair button { margin: 0; }
-    .textlink {
-      display: block; width: 100%; margin-top: 8px; border: 0; background: none;
-      color: var(--muted); font-weight: 600; min-height: 44px; text-align: left;
-    }
+    .download { display: grid; place-items: center; text-decoration: none; background: var(--raised); color: var(--text); }
+    .primary { background: var(--accent); color: var(--on-accent); }
+    body[data-theme="nova"] .primary { background: linear-gradient(90deg, var(--accent), var(--accent-end)); }
+    .ghost { background: var(--raised); color: var(--text); }
+    .dock { padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); }
     .field { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; font-size: 14px; font-weight: 600; }
-    input, textarea {
-      width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--text);
-      border-radius: 16px; padding: 12px 14px; font-size: 16px; font-weight: 400;
+    input, textarea { width: 100%; border: 1px solid var(--border); background: var(--surface); border-radius: 16px; padding: 14px; font-size: 16px; }
+    .err { color: var(--bad); margin-top: 8px; }
+    .ok { color: var(--ok); font-weight: 700; }
+    .hero {
+      margin-top: 12px; min-height: 168px; border-radius: 20px; overflow: hidden; position: relative;
+      background: #000 center/cover no-repeat; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end;
     }
-    input { height: 50px; }
-    textarea { min-height: 96px; resize: vertical; }
-    .err { color: var(--bad); font-size: 14px; margin: 8px 0 0; }
-    .ok { color: var(--ok); font-size: 14px; font-weight: 600; }
-    .label { margin: 20px 0 8px; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
-    .card, .plan, .classcard, .choice {
-      width: 100%; text-align: left; border: 0; background: var(--surface);
-      border-radius: 20px; color: var(--text);
-      box-shadow: 0 8px 18px rgba(36, 32, 27, 0.05);
-    }
-    .card, .choice { padding: 14px; margin-top: 10px; }
-    .card { display: flex; gap: 12px; align-items: center; }
-    .thumb { width: 64px; height: 64px; border-radius: 16px; background: #1c1916 center/cover no-repeat; flex: none; }
-    .card strong, .plan strong, .classcard strong, .choice strong { display: block; font-family: Manrope, sans-serif; font-size: 16px; font-weight: 700; }
-    .card span, .plan span, .classcard span, .choice span { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; font-weight: 400; }
-    .plan { display: flex; align-items: center; gap: 12px; padding: 14px; margin-top: 10px; }
-    .num {
-      width: 32px; height: 32px; border-radius: 50%; background: var(--chip); color: var(--ember);
-      display: grid; place-items: center; font-weight: 700; flex: none;
-    }
-    .plan .grow { min-width: 0; }
-    .chev { margin-left: auto; color: var(--muted); }
-    .classcard { padding: 14px; margin-top: 10px; }
-    .classcard .rowline { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
-    .mini {
-      height: 36px; padding: 0 14px; border: 0; border-radius: 999px;
-      background: var(--ember); color: var(--ember-ink); font-size: 14px; font-weight: 600;
-    }
-    .mini.soft { background: var(--soft); color: var(--ember); }
-    .days { display: flex; gap: 8px; margin-top: 12px; overflow: auto; }
-    .days button {
-      min-width: 48px; height: 40px; border: 0; border-radius: 999px;
-      background: var(--surface); color: var(--muted); font-weight: 600;
-    }
-    .days button.on { background: var(--ember); color: var(--ember-ink); }
-    .week { display: flex; gap: 8px; }
-    .week i { flex: 1; height: 36px; border-radius: 12px; background: #efe8e1; display: block; }
-    .week i.on { background: var(--ember); }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.72)); }
+    .hero > * { position: relative; z-index: 1; }
+    .chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 700; width: fit-content; }
+    .chip.warn { background: var(--warn); color: #101412; }
+    .hero h2 { font-family: Onest, sans-serif; font-size: 30px; margin: 8px 0 0; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .tile { border: 0; border-radius: 16px; background: var(--surface); color: var(--text); padding: 12px; text-align: left; min-height: 78px; }
+    .tile b { display: block; font-family: Onest, sans-serif; font-size: 18px; }
+    .tile span { color: var(--muted); font-size: 12px; }
+    .tile.on { background: var(--accent); color: var(--on-accent); }
+    .tile.on span { color: var(--on-accent); }
+    .row { display: flex; gap: 12px; align-items: center; }
+    .thumb { width: 64px; height: 64px; border-radius: 14px; }
+    .bar { height: 8px; border-radius: 99px; background: var(--raised); margin-top: 10px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--accent); }
+    .chart { display: flex; align-items: flex-end; gap: 10px; height: 120px; margin-top: 12px; }
+    .chart div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; }
+    .chart b { display: block; border-radius: 8px 8px 4px 4px; background: var(--accent); }
+    .chart span { color: var(--muted); font-size: 12px; text-align: center; }
     .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
-      background: var(--canvas); flex: none;
+      position: sticky; bottom: 0;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 12px calc(10px + env(safe-area-inset-bottom));
+      padding: 8px; border-radius: 24px; background: var(--surface); border: 1px solid var(--border);
     }
-    .tabs button {
-      min-height: 58px; border: 0; border-radius: 18px; background: transparent;
-      color: var(--muted); font-size: 12px; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    .tabs button { min-height: 56px; border: 0; border-radius: 18px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+    .tabs button.on { background: var(--accent); color: var(--on-accent); }
+    .tabs svg, .back svg, .iconbtn svg, .feature svg { width: 20px; height: 20px; }
+    .seg { display: flex; background: var(--surface); border-radius: 999px; padding: 3px; }
+    .seg button { border: 0; background: transparent; color: var(--muted); border-radius: 999px; height: 32px; padding: 0 12px; font-weight: 700; }
+    .seg button.on { background: var(--accent); color: var(--on-accent); }
+    .note { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 18px; }
+    .planline { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--border); }
+    .days { display: flex; gap: 8px; overflow: auto; margin-top: 12px; }
+    .days button { min-width: 48px; height: 40px; border: 0; border-radius: 999px; background: var(--surface); color: var(--muted); font-weight: 700; }
+    .days button.on { background: var(--accent); color: var(--on-accent); }
+    .swatch { display: flex; gap: 6px; margin-top: 8px; }
+    .swatch i { width: 16px; height: 16px; border-radius: 99px; }
+    @media (min-width: 800px) {
+      .body, .dock, .top { width: min(920px, 100%); margin-left: auto; margin-right: auto; }
+      .tabs { width: min(520px, calc(100% - 24px)); margin-left: auto; margin-right: auto; }
+      .welcome-plain .wordmark { font-size: 56px; }
     }
-    .tabs button.on { background: var(--soft); color: var(--ember); }
-    .tabs svg, .back svg, .iconbtn svg { width: 20px; height: 20px; }
-    .note { margin-top: 14px; padding: 12px 14px; background: var(--surface); border-radius: 16px; color: var(--muted); font-size: 13px; line-height: 18px; }
-    .scan {
-      margin-top: 12px; height: 220px; border-radius: 24px;
-      background: #1c1916 center/cover no-repeat; color: #fff8f4;
-      display: grid; place-items: end center; padding: 18px; text-align: center;
-    }
-    .statgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .stat { background: var(--surface); border-radius: 20px; padding: 14px; box-shadow: 0 8px 18px rgba(36, 32, 27, 0.05); }
-    .stat b { display: block; font-family: Manrope, sans-serif; font-size: 26px; letter-spacing: -0.03em; }
-    .stat span { color: var(--muted); font-size: 13px; }
   </style>
 </head>
-<body>
-  <div id="shell"><div id="app"></div></div>
+<body data-theme="studio">
+  <div id="app"></div>
   <script>
     const MEMBER_PHONE = "9845011220";
     const DEMO_OTP = "123456";
-    const state = {
-      screen: "welcome", stack: [], phone: "", otp: "", error: "",
+    const initial = {
+      screen: "splash", stack: [], phone: "", otp: "", error: "", theme: "studio",
+      assignedPlan: "Upper body strength", assignedDiet: "Training Day Plate",
+      reminderSent: false, managerRange: "This week", agreed: false,
       branch: "Iron District", checkedIn: false, camera: "ask", day: "Thu",
       bookings: { yoga: "open", hiit: "full", strength: "booked" },
       workoutDone: false, pt: "scheduled", denyReason: "", denyDraft: "", resolveDraft: "",
-      staffRole: "", denialResolved: false, infoTitle: "", infoBody: ""
+      staffRole: "", denialResolved: false, notices: ["Class reminder · Morning Yoga Flow · 6:30"]
     };
+    const state = Object.assign({}, initial, { bookings: Object.assign({}, initial.bookings), notices: initial.notices.slice() });
     const icons = {
-      back: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      bell: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 16h12l-1.2-2.2V10a4.8 4.8 0 0 0-9.6 0v3.8L6 16Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 18a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.7"/></svg>',
-      home: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-6v-6H10v6H4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
-      workout: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8v8M17 8v8M4 10v4M20 10v4M7 12h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
-      progress: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 16v3M10 12v7M15 8v11M20 5v14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
-      profile: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M6 19c1.2-2.4 3.2-3.5 6-3.5s4.8 1.1 6 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+      back: '<svg viewBox="0 0 24 24" fill="none"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+      bell: '<svg viewBox="0 0 24 24" fill="none"><path d="M6 16h12l-1.2-2.2V10a4.8 4.8 0 0 0-9.6 0v3.8L6 16Z" stroke="currentColor" stroke-width="1.7"/><path d="M10 18a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.7"/></svg>',
+      home: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 4l8 6.5V20h-6v-6H10v6H4z" stroke="currentColor" stroke-width="1.7"/></svg>',
+      workout: '<svg viewBox="0 0 24 24" fill="none"><path d="M7 8v8M17 8v8M4 10v4M20 10v4M7 12h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+      progress: '<svg viewBox="0 0 24 24" fill="none"><path d="M5 16v3M10 12v7M15 8v11M20 5v14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+      profile: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M6 19c1.2-2.4 3.2-3.5 6-3.5s4.8 1.1 6 3.5" stroke="currentColor" stroke-width="1.7"/></svg>',
+      members: '<svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M4 19c.8-2.4 2.6-3.6 5-3.6s4.2 1.2 5 3.6" stroke="currentColor" stroke-width="1.7"/><path d="M16 8.2a2.4 2.4 0 1 1 0 4.6" stroke="currentColor" stroke-width="1.7"/></svg>',
+      plans: '<svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16H7z" stroke="currentColor" stroke-width="1.7"/><path d="M10 8h4M10 12h4M10 16h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+      pt: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+      leads: '<svg viewBox="0 0 24 24" fill="none"><path d="M5 19V9M12 19V5M19 19v-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
     };
     const schedule = {
       Mon: [["class-strength", "Strength foundations", "7:00 am", "strength"], ["class-yoga", "Morning Yoga Flow", "6:30", "yoga"]],
@@ -228,350 +148,300 @@
       Fri: [["class-strength", "Strength foundations", "7:00 am", "strength"], ["class-hiit", "HIIT Express", "6:00 pm", "hiit"]],
       Sat: [["class-yoga", "Morning Yoga Flow", "8:00", "yoga"]]
     };
-
-    function esc(value) {
-      return String(value).replace(/[&<>"']/g, function (ch) {
-        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
-      });
-    }
+    function esc(v) { return String(v).replace(/[&<>"']/g, function (ch) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]; }); }
     function membership() {
-      return state.branch === "Lake Club"
-        ? { plan: "Monthly membership", days: "18 days left", pt: "2 PT sessions" }
-        : { plan: "Annual membership", days: "99 days left", pt: "7 PT sessions" };
+      if (state.branch === "Lake Club") return { plan: "Monthly membership", days: "Expired 12 Dec 2026", status: "Expired", active: false };
+      return { plan: "Annual membership", days: "Valid until 31 Dec 2026", status: "Active", active: true };
     }
-    function ptLabel() {
-      if (state.pt === "scheduled") return "Today · 5:00 pm";
-      if (state.pt === "awaiting") return "Awaiting your approval";
-      if (state.pt === "approved") return "Approved";
-      return "Denied";
-    }
-    function go(screen, push) {
-      if (push !== false && state.screen !== screen) state.stack.push(state.screen);
-      state.screen = screen;
-      state.error = "";
-      render();
-    }
-    function back() {
-      state.screen = state.stack.pop() || "welcome";
-      state.error = "";
-      render();
-    }
+    function ptLeft() { return state.pt === "approved" || state.denialResolved ? 6 : 7; }
+    function ptLabel() { return state.pt === "scheduled" ? "Today · 5:00 pm" : state.pt === "awaiting" ? "1 PT session waiting for your approval" : state.pt === "approved" ? "Approved" : "Denied"; }
+    function note(text) { state.notices.unshift(text); }
+    function go(screen, push) { if (push !== false && state.screen !== screen) state.stack.push(state.screen); state.screen = screen; state.error = ""; render(); }
+    function back() { state.screen = state.stack.pop() || "welcome"; state.error = ""; render(); }
     function header(title, opts) {
       const backBtn = opts && opts.back ? '<button class="back" type="button" data-back aria-label="Back">' + icons.back + "</button>" : "";
       const bell = opts && opts.bell ? '<button class="iconbtn" type="button" data-go="notifications" aria-label="Notifications">' + icons.bell + "</button>" : "";
-      return '<div class="top">' + backBtn + "<h1>" + esc(title) + '</h1><div class="grow"></div>' + bell + "</div>";
+      const seg = opts && opts.theme ? '<div class="seg"><button type="button" data-theme="studio" class="' + (state.theme === "studio" ? "on" : "") + '">Studio</button><button type="button" data-theme="nova" class="' + (state.theme === "nova" ? "on" : "") + '">Nova</button></div>' : "";
+      return '<div class="top">' + backBtn + "<h1>" + esc(title) + '</h1><div class="grow"></div>' + seg + bell + "</div>";
     }
     function tabs(active) {
-      const items = [["home", "Home", icons.home], ["workout", "Workout", icons.workout], ["progress", "Progress", icons.progress], ["profile", "Profile", icons.profile]];
-      return '<nav class="tabs">' + items.map(function (item) {
+      return '<nav class="tabs">' + [["home","Home",icons.home],["workout","Workout",icons.workout],["progress","Progress",icons.progress],["profile","Profile",icons.profile]].map(function (item) {
         return '<button type="button" data-tab="' + item[0] + '" class="' + (active === item[0] ? "on" : "") + '">' + item[2] + item[1] + "</button>";
       }).join("") + "</nav>";
     }
-    function photoCard(goTo, photo, title, detail) {
-      return '<button class="card" type="button" data-go="' + goTo + '"><i class="thumb" style="background-image:url(' + photo + ')"></i><div><strong>' + esc(title) + "</strong><span>" + esc(detail) + '</span></div><span class="chev">›</span></button>';
+    function staffTabs(active, items) {
+      return '<nav class="tabs">' + items.map(function (item) {
+        return '<button type="button" data-go="' + item[0] + '" class="' + (active === item[0] ? "on" : "") + '">' + item[2] + item[1] + "</button>";
+      }).join("") + "</nav>";
     }
-
+    function lockup() { return '<div class="lockup"><p class="wordmark">FitnessHunt</p><div class="nova-word">Nova</div></div>'; }
+    function splash() { return '<div class="splash">' + lockup() + "</div>"; }
     function welcome() {
-      return '<div class="body" style="padding-top:18px">' +
-        '<div class="hero" style="background-image:url(assets/photos/reception.jpg)"><div><strong>FitnessHunt Nova</strong><span>Membership, check-in, and training for existing members.</span></div></div>' +
-        '<button class="primary" type="button" data-go="phone">Member login</button>' +
-        '<button class="ghost" type="button" data-go="staff">Staff entry</button>' +
-        '<button class="textlink" type="button" data-action="reset-demo">Reset demo</button>' +
-        '<p class="note">Demo number 9845011220. Code 123456. Any other number shows the no-membership message. Your membership opens after sign-in.</p></div>';
+      return '<div class="welcome-plain">' + lockup() + '<p class="tag">Your club, ready when you are.</p><div class="actions"><button class="primary" type="button" data-go="phone">Member login</button><button class="ghost" type="button" data-go="staff">Staff entry</button><a class="download" href="downloads/FitnessHunt-Nova.apk" download>Download Android app</a><p class="note">Demo number 9845011220. Code 123456.</p></div></div>';
     }
     function phone() {
-      return header("Member login", { back: true }) +
-        '<div class="body"><p class="sub">Use the mobile number your gym registered.</p>' +
-        '<label class="field">Mobile number<input id="phone" inputmode="numeric" autocomplete="tel" value="' + esc(state.phone) + '" /></label>' +
-        (state.error ? '<p class="err">' + esc(state.error) + "</p>" : "") +
+      return header("Member login", { back: true }) + '<div class="body"><div class="hero" style="background-image:url(assets/photos/entrance.jpg)"><h2>Member login</h2><p class="sub">Use the mobile number on your membership.</p></div>' +
+        '<label class="field">Mobile number<input id="phone" inputmode="numeric" value="' + esc(state.phone) + '" /></label>' +
+        (state.error ? '<p class="err">' + esc(state.error) + "</p>" : '<p class="note">We will send a one-time code to this number.</p>') +
         '<button class="primary" type="button" data-action="send-otp">Continue</button></div>';
     }
     function otp() {
-      return header("Enter code", { back: true }) +
-        '<div class="body"><p class="sub">We sent a code to ' + esc(state.phone) + ".</p>" +
-        '<label class="field">6-digit code<input id="otp" inputmode="numeric" maxlength="6" value="' + esc(state.otp) + '" /></label>' +
-        (state.error ? '<p class="err">' + esc(state.error) + "</p>" : "") +
-        '<button class="primary" type="button" data-action="verify-otp">Continue</button>' +
-        '<p class="note">Demo code 123456.</p></div>';
+      return header("Enter code", { back: true }) + '<div class="body"><p class="sub">We sent a code to ' + esc(state.phone) + '.</p><label class="field">6-digit code<input id="otp" inputmode="numeric" maxlength="6" value="' + esc(state.otp) + '" /></label>' +
+        (state.error ? '<p class="err">' + esc(state.error) + "</p>" : "") + '<button class="primary" type="button" data-action="verify-otp">Continue</button><p class="note">Demo code 123456.</p></div>';
     }
     function branch() {
-      return header("Choose branch", { back: true }) +
-        '<div class="body"><p class="sub">This number is linked to more than one branch.</p>' +
+      return header("Choose branch", { back: true }) + '<div class="body"><p class="sub">This number is linked to more than one branch.</p>' +
         '<button class="choice" type="button" data-branch="Iron District"><strong>Iron District</strong><span>Annual · Active</span></button>' +
-        '<button class="choice" type="button" data-branch="Lake Club"><strong>Lake Club</strong><span>Monthly · Active</span></button></div>';
+        '<button class="choice" type="button" data-branch="Lake Club"><strong>Lake Club</strong><span>Monthly · Expired</span></button></div>';
     }
     function home() {
       const member = membership();
-      const action = state.checkedIn
-        ? '<p class="ok" style="margin-top:14px">Checked in at 6:12 pm</p>'
-        : '<button class="primary" type="button" data-go="checkin">Check in</button>';
-      return header("FitnessHunt", { bell: true }) +
-        '<div class="body"><p class="sub">' + esc(state.branch) + "</p>" +
-        '<section class="member"><div class="photo" style="background-image:url(assets/photos/gym_floor.jpg)"><span class="chip">ACTIVE</span></div>' +
-        '<div class="pad"><p class="branch">' + esc(state.branch) + "</p><h2>" + esc(member.plan) + '</h2><div class="facts"><span>' + esc(member.days) + "</span><span>" + esc(member.pt) + "</span></div></div></section>" +
-        action +
-        '<div class="pair"><button class="soft" type="button" data-go="classes">Classes</button><button class="ghost" type="button" data-go="notifications">Notifications</button></div>' +
-        '<p class="label">Today</p>' +
-        photoCard("plan", "assets/photos/barbell.jpg", "Upper body strength", state.workoutDone ? "45 min · Completed" : "45 min · Anjali") +
-        photoCard("class-yoga", "assets/photos/studio.jpg", "Morning Yoga Flow", state.bookings.yoga === "booked" ? "6:30 · Booked" : "6:30 · 4 spots") +
-        photoCard("pt", "assets/photos/entrance.jpg", "PT with Anjali", ptLabel()) +
-        '<p class="label">This week · 4 visits</p><div class="week"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>' +
-        tabs("home");
+      return header("FitnessHunt", { bell: true, theme: true }) + '<div class="body"><p class="sub">Hello, Meera Shah · ' + esc(state.branch) + '</p>' +
+        '<section class="hero" style="background-image:url(assets/photos/gym_floor.jpg)"><span class="chip' + (member.active ? "" : " warn") + '">' + esc(member.status.toUpperCase()) + '</span><h2>' + esc(member.plan) + '</h2><p class="sub">' + esc(member.days) + " · " + esc(state.branch) + "</p></section>" +
+        (state.checkedIn ? '<p class="ok" style="margin-top:14px">Checked in at 6:12 pm</p>' : '<button class="primary" type="button" data-go="checkin">Check in</button>') +
+        '<div class="tiles"><button class="tile on" type="button" data-tab="progress"><b>4 visits</b><span>Progress</span></button><button class="tile" type="button" data-go="payments"><b>' + (member.active ? "Paid" : "Due") + '</b><span>Payments</span></button><button class="tile" type="button" data-go="notifications"><b>' + state.notices.length + ' new</b><span>Notifications</span></button></div>' +
+        '<button class="card" type="button" data-go="pt"><strong>' + esc(ptLabel()) + '</strong><span>PT with Anjali · ' + ptLeft() + ' left</span></button>' +
+        '<button class="card row" type="button" data-go="workout"><i class="thumb" style="background-image:url(assets/photos/barbell.jpg)"></i><div><strong>' + esc(state.assignedPlan) + '</strong><span>Bench press · Row · Shoulder press</span></div></button>' +
+        '<button class="card row" type="button" data-go="diet"><i class="thumb" style="background-image:url(assets/photos/meal.jpg)"></i><div><strong>' + esc(state.assignedDiet) + '</strong><span>Breakfast · Lunch · Dinner</span></div></button>' +
+        '<button class="card row" type="button" data-go="classes"><i class="thumb" style="background-image:url(assets/photos/studio.jpg)"></i><div><strong>Class schedule</strong><span>Morning Yoga Flow · 6:30 · ' + (state.bookings.yoga === "booked" ? "Booked" : "4 spots") + "</span></div></button>" +
+        '<button class="card" type="button" data-go="membership"><strong>Membership details</strong><span>' + esc(member.plan) + " · " + esc(member.status) + '</span></button>' +
+        '<button class="card" type="button" data-go="attendance"><strong>Attendance history</strong><span>' + (state.checkedIn ? "Today · 6:12 pm" : "4 visits this week") + "</span></button></div>" + tabs("home");
     }
     function checkin() {
+      const member = membership();
       let inner = "";
-      if (state.checkedIn) inner = '<p class="sub">You are already checked in at ' + esc(state.branch) + ' today.</p><button class="primary" type="button" data-tab="home">Back to home</button>';
-      else if (state.camera === "denied") inner = '<p class="sub">Camera access is off. Allow the camera to scan the branch code at reception.</p><button class="primary" type="button" data-action="allow-camera">Allow camera</button>';
-      else if (state.camera === "ask") inner = '<p class="sub">Check-in uses the camera to read the code at ' + esc(state.branch) + ' reception.</p><button class="primary" type="button" data-action="allow-camera">Allow camera</button><button class="ghost" type="button" data-action="deny-camera">Not now</button>';
-      else inner = '<div class="scan" style="background-image:url(assets/photos/reception.jpg)">Point the camera at the branch code</div><button class="primary" type="button" data-action="scan-ok">Scan branch code</button><button class="ghost" type="button" data-action="scan-bad">Scan an invalid code</button>';
-      return header("Check in", { back: true }) + '<div class="body">' + inner + (state.error ? '<p class="err">' + esc(state.error) + "</p>" : "") + "</div>";
+      if (!member.active) inner = '<p class="sub">This membership is expired. Check-in is closed until the club renews it.</p><button class="primary" type="button" data-tab="home">Back to home</button>';
+      else if (state.checkedIn) inner = '<p class="sub">You are already checked in at ' + esc(state.branch) + ' today.</p><button class="primary" type="button" data-tab="home">Back to home</button>';
+      else if (state.camera === "denied") inner = '<p class="sub">Camera access is off. Allow the camera to scan the branch code.</p><button class="primary" type="button" data-action="allow-camera">Allow camera</button>';
+      else if (state.camera === "ask") inner = '<p class="sub">Check-in reads the code at ' + esc(state.branch) + ' reception.</p><button class="primary" type="button" data-action="allow-camera">Allow camera</button><button class="ghost" type="button" data-action="deny-camera">Not now</button>';
+      else inner = '<div class="hero" style="background-image:url(assets/photos/reception.jpg)"><h2>Scan</h2><p class="sub">Simulated scan of the ' + esc(state.branch) + ' reception code</p></div><button class="primary" type="button" data-action="scan-ok">Scan branch code</button><button class="ghost" type="button" data-action="scan-bad">Scan an invalid code</button><button class="ghost" type="button" data-action="scan-wrong">Scan another branch code</button>';
+      return header("Check in", { back: true }) + '<div class="body">' + inner + (state.error ? '<p class="err">' + esc(state.error) + "</p>" : "") + '<button class="card" type="button" data-go="attendance"><strong>Attendance history</strong><span>See earlier visits</span></button></div>';
     }
     function checkinResult() {
-      return header("Checked in", { back: true }) +
-        '<div class="body"><section class="member"><div class="photo" style="background-image:url(assets/photos/reception.jpg)"><span class="chip">IN</span></div><div class="pad"><p class="branch">' + esc(state.branch) + '</p><h2>You are in</h2><div class="facts"><span>6:12 pm</span><span>Visit recorded</span></div></div></section><button class="primary" type="button" data-tab="home">Done</button></div>';
+      return header("Checked in", { back: true }) + '<div class="body"><section class="hero" style="background-image:url(assets/photos/reception.jpg)"><span class="chip">IN</span><h2>You are in</h2><p class="sub">6:12 pm · ' + esc(state.branch) + ' · Visit recorded</p></section><button class="primary" type="button" data-tab="home">Done</button></div>';
     }
     function workout() {
-      return header("Workout") +
-        '<div class="body"><p class="sub">Your trainer-assigned plans</p>' +
-        '<button class="plan" type="button" data-go="plan"><span class="num">1</span><div class="grow"><strong>Upper body strength</strong><span>' + (state.workoutDone ? "45 min · Completed" : "45 min · Strength") + '</span></div><span class="chev">›</span></button>' +
-        '<button class="plan" type="button" data-go="plan-lower"><span class="num">2</span><div class="grow"><strong>Lower body strength</strong><span>50 min · Strength</span></div><span class="chev">›</span></button>' +
-        '<button class="plan" type="button" data-go="plan-mobility"><span class="num">3</span><div class="grow"><strong>Mobility and recovery</strong><span>20 min · Mobility</span></div><span class="chev">›</span></button>' +
-        '<div class="pair"><button class="soft" type="button" data-go="classes">Schedule class</button><button class="soft" type="button" data-go="diet">Diet plan</button></div>' +
-        '<button class="card" type="button" data-go="history"><div><strong>Workout history</strong><span>' + (state.workoutDone ? "1 completed session" : "No completed sessions yet") + '</span></div><span class="chev">›</span></button></div>' +
-        tabs("workout");
+      return header("Assigned workouts", { theme: true }) + '<div class="body"><div class="hero" style="background-image:url(assets/photos/barbell.jpg)"><h2>Assigned workouts</h2><p class="sub">' + (state.workoutDone ? "1 plan · 1 logged" : "1 plan · 0 logged") + '</p></div>' +
+        '<section class="card"><strong>' + esc(state.assignedPlan) + '</strong><span>Assigned by Anjali · 3 exercises</span><div class="planline"><span>Bench press</span><span>4 × 8</span></div><div class="planline"><span>Row</span><span>4 × 10</span></div><div class="planline"><span>Shoulder press</span><span>3 × 10</span></div>' +
+        (state.workoutDone ? '<p class="ok">Logged</p>' : '<button class="primary" type="button" data-action="complete-workout">Log this workout</button>') + "</section>" +
+        '<button class="card" type="button" data-go="plan-lower"><strong>Lower body strength</strong><span>50 min · Strength</span></button>' +
+        '<button class="card" type="button" data-go="plan-mobility"><strong>Mobility and recovery</strong><span>20 min · Mobility</span></button>' +
+        '<button class="card" type="button" data-go="diet"><strong>' + esc(state.assignedDiet) + '</strong><span>Assigned by Anjali</span></button>' +
+        '<button class="card" type="button" data-go="history"><strong>History</strong><span>' + (state.workoutDone ? "1 completed session" : "No completed sessions yet") + "</span></button></div>" + tabs("workout");
     }
-    function plan(title, detail, moves) {
-      const done = title === "Upper body strength" && state.workoutDone;
-      return header(title, { back: true }) +
-        '<div class="body"><div class="hero" style="height:160px;background-image:url(assets/photos/barbell.jpg)"><div><strong>' + esc(title) + "</strong><span>" + esc(detail) + "</span></div></div>" +
-        moves.map(function (move, index) {
-          return '<div class="plan"><span class="num">' + (index + 1) + '</span><div class="grow"><strong>' + esc(move[0]) + "</strong><span>" + esc(move[1]) + "</span></div></div>";
-        }).join("") +
-        (title === "Upper body strength" ? (done ? '<p class="ok">Marked complete</p>' : '<button class="primary" type="button" data-action="complete-workout">Mark complete</button>') : '<p class="note">Follow the sets Anjali assigned.</p>') +
-        "</div>";
+    function simplePlan(title, moves) {
+      return header(title, { back: true }) + '<div class="body"><section class="card"><strong>' + esc(title) + "</strong>" + moves.map(function (m) { return '<div class="planline"><span>' + esc(m[0]) + "</span><span>" + esc(m[1]) + "</span></div>"; }).join("") + "</section></div>";
     }
     function diet() {
-      return header("Diet plan", { back: true }) +
-        '<div class="body"><div class="hero" style="height:160px;background-image:url(assets/photos/meal.jpg)"><div><strong>Assigned by Anjali</strong><span>Breakfast, lunch, and dinner</span></div></div>' +
-        '<div class="card"><div><strong>Breakfast</strong><span>Eggs, fruit, oats</span></div></div>' +
-        '<div class="card"><div><strong>Lunch</strong><span>Rice, dal, vegetables</span></div></div>' +
-        '<div class="card"><div><strong>Dinner</strong><span>Paneer or chicken, salad</span></div></div></div>';
+      return header("Diet plan", { back: true }) + '<div class="body"><div class="hero" style="background-image:url(assets/photos/meal.jpg)"><h2>' + esc(state.assignedDiet) + '</h2><p class="sub">Assigned by Anjali</p></div><div class="card"><strong>Breakfast</strong><span>Eggs, fruit, oats</span></div><div class="card"><strong>Lunch</strong><span>Rice, dal, vegetables</span></div><div class="card"><strong>Dinner</strong><span>Paneer or chicken, salad</span></div></div>';
     }
     function history() {
-      return header("History", { back: true }) + '<div class="body">' +
-        (state.workoutDone ? '<div class="card"><div><strong>Upper body strength</strong><span>Today · Completed</span></div></div>' : '<p class="sub">No completed workouts yet. Open a plan and mark it complete.</p>') +
-        "</div>";
-    }
-    function classAction(id) {
-      const value = state.bookings[id];
-      if (value === "booked") return '<span class="chip">Booked</span>';
-      if (value === "waitlist") return '<span class="chip">Waitlist</span>';
-      if (value === "full") return '<button class="mini soft" type="button" data-book="' + id + '">Join waitlist</button>';
-      return '<button class="mini" type="button" data-book="' + id + '">Book</button>';
+      return header("History", { back: true }) + '<div class="body">' + (state.workoutDone ? '<div class="card"><strong>Today</strong><span>' + esc(state.assignedPlan) + ' · Completed</span></div>' : '<p class="sub">No completed workouts yet.</p>') + "</div>";
     }
     function classes() {
       const items = schedule[state.day] || schedule.Thu;
-      return header("Classes", { back: true }) +
-        '<div class="body"><p class="sub">' + esc(state.branch) + " · Schedule</p>" +
-        '<div class="days">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(function (day) {
-          return '<button type="button" data-day="' + day + '" class="' + (state.day === day ? "on" : "") + '">' + day + "</button>";
-        }).join("") + "</div>" +
+      return header("Class schedule", { back: true }) + '<div class="body"><div class="hero" style="background-image:url(assets/photos/studio.jpg)"><h2>Class schedule</h2><p class="sub">' + items.length + " classes at this branch</p></div>" +
+        '<div class="days">' + ["Mon","Tue","Wed","Thu","Fri","Sat"].map(function (day) { return '<button type="button" data-day="' + day + '" class="' + (state.day === day ? "on" : "") + '">' + day + "</button>"; }).join("") + "</div>" +
         items.map(function (item) {
-          return '<article class="classcard"><div class="rowline"><button class="textlink" style="margin:0;text-align:left;color:inherit" type="button" data-go="' + item[0] + '"><strong>' + esc(item[1]) + "</strong><span>" + esc(item[2]) + "</span></button>" + classAction(item[3]) + "</div></article>";
+          const value = state.bookings[item[3]];
+          const label = value === "booked" ? "Booked" : value === "waitlist" ? "Waitlisted" : value === "full" ? "Full" : "Open";
+          return '<button class="classcard" type="button" data-go="' + item[0] + '"><strong>' + esc(item[1]) + '</strong><span>' + esc(item[2]) + " · " + label + '</span><div class="bar"><i style="width:' + (value === "full" || value === "waitlist" ? "100" : "40") + '%"></i></div><span>Your status: ' + label + "</span></button>";
         }).join("") + "</div>" + tabs("home");
     }
-    function classDetail(id, title, time, coach) {
+    function classDetail(id, title, time) {
       const value = state.bookings[id];
-      let action = "";
-      if (value === "open") action = '<button class="primary" type="button" data-book="' + id + '">Book</button>';
-      else if (value === "full") action = '<button class="primary" type="button" data-book="' + id + '">Join waitlist</button>';
-      else action = '<button class="ghost" type="button" data-cancel="' + id + '">Cancel</button>';
-      const status = value === "booked" ? "Booked" : value === "waitlist" ? "On the waitlist" : value === "full" ? "Full" : "4 spots left";
-      return header(title, { back: true }) +
-        '<div class="body"><div class="hero" style="height:160px;background-image:url(assets/photos/studio.jpg)"><div><strong>' + esc(title) + "</strong><span>" + esc(time) + " · " + esc(coach) + '</span></div></div><p class="label">' + esc(status) + "</p>" + action + "</div>";
+      let action = value === "open" ? '<button class="primary" type="button" data-book="' + id + '">Book</button>' : value === "full" ? '<button class="primary" type="button" data-book="' + id + '">Join waitlist</button>' : '<button class="ghost" type="button" data-cancel="' + id + '">Cancel</button>';
+      return header(title, { back: true }) + '<div class="body"><p class="sub">' + esc(time) + " · " + esc(state.branch) + "</p><p class=\"ok\">" + (value === "booked" ? "Booked" : value === "waitlist" ? "On the waitlist" : value === "full" ? "Full" : "4 spots left") + "</p>" + action + "</div>";
     }
     function pt() {
-      let body = "";
-      if (state.pt === "scheduled") body = '<p class="sub">Anjali has this session on the calendar. It is used only after she marks it done and you approve it.</p><section class="member"><div class="photo" style="background-image:url(assets/photos/barbell.jpg)"><span class="chip">TODAY</span></div><div class="pad"><p class="branch">Upper body</p><h2>5:00 pm</h2><div class="facts"><span>Session 1 of 8</span><span>Anjali</span></div></div></section>';
-      else if (state.pt === "awaiting") body = '<p class="sub">Anjali marked this session done.</p><section class="member"><div class="photo" style="background-image:url(assets/photos/barbell.jpg)"><span class="chip">AWAITING YOU</span></div><div class="pad"><p class="branch">Upper body</p><h2>Thursday · 5:00 pm</h2><button class="primary" type="button" data-action="approve-pt">Approve</button></div></section><label class="field">Reason if you deny it<textarea id="deny">' + esc(state.denyDraft) + "</textarea></label>" + (state.error ? '<p class="err">' + esc(state.error) + "</p>" : "") + '<button class="ghost" type="button" data-action="deny-pt">Deny</button>';
-      else if (state.pt === "approved") body = '<p class="ok">Approved. One session was used.</p>';
-      else body = '<p class="err">Denied. ' + esc(state.denyReason) + "</p>";
+      let body = '<p class="sub">Anjali · Upper body · Thursday 5:00 pm</p><div class="card"><strong>PT package</strong><span>8 sessions · ' + ptLeft() + " remaining</span></div>";
+      if (state.pt === "scheduled") body += '<p class="note">This session is used only after Anjali marks it done and you approve it.</p>';
+      else if (state.pt === "awaiting") body += '<button class="primary" type="button" data-action="approve-pt">Approve</button><label class="field">Reason if you deny it<textarea id="deny">' + esc(state.denyDraft) + "</textarea></label>" + (state.error ? '<p class="err">' + esc(state.error) + "</p>" : "") + '<button class="ghost" type="button" data-action="deny-pt">Deny</button>';
+      else if (state.pt === "approved") body += '<p class="ok">Approved. One session was used.</p>';
+      else body += '<p class="err">Denied. ' + esc(state.denyReason) + "</p>";
       return header("PT session", { back: true }) + '<div class="body">' + body + "</div>";
     }
     function progress() {
-      return header("Progress") +
-        '<div class="body"><p class="sub">From your program</p><div class="statgrid">' +
-        '<button class="stat" type="button" data-info-title="Attendance" data-info-body="Monday, Tuesday, Thursday, and Friday are marked as visits."><b>4</b><span>Visits this week</span></button>' +
-        '<button class="stat" type="button" data-info-title="Personal best" data-info-body="Best recorded bench press on this program is 40 kg."><b>40 kg</b><span>Bench press</span></button></div>' +
-        '<button class="card" type="button" data-info-title="Goal" data-info-body="Your program asks for four training days this week."><div><strong>Goal</strong><span>Train 4 days a week</span></div><span class="chev">›</span></button>' +
-        '<button class="card" type="button" data-info-title="Measurements" data-info-body="No measurements are on this program yet."><div><strong>Measurements</strong><span>Shown when your program has them</span></div><span class="chev">›</span></button></div>' +
-        tabs("progress");
+      return header("Progress", { theme: true }) + '<div class="body"><div class="card"><strong>' + ptLeft() + ' PT sessions</strong><span>Remaining on this membership</span><div class="bar"><i style="width:' + Math.round(ptLeft() / 8 * 100) + '%"></i></div></div>' +
+        '<div class="card"><strong>Measurements</strong><span>Waist 71 cm · Hips 94 cm</span></div>' +
+        '<div class="card"><strong>Goal</strong><span>Train 4 days a week</span></div>' +
+        '<div class="card"><strong>Achievement</strong><span>4 visits this week</span></div>' +
+        '<div class="card"><strong>Personal best</strong><span>Bench press · 40 kg</span></div>' +
+        '<div class="card"><strong>Photos</strong><span>No progress photos on file</span></div>' +
+        '<button class="card" type="button" data-go="attendance"><strong>Attendance</strong><span>4 visits this week</span></button></div>' + tabs("progress");
     }
     function payments() {
-      return header("Payments", { back: true }) +
-        '<div class="body"><p class="sub">Existing payments only. Nothing is paid in this app.</p>' +
-        '<button class="card" type="button" data-info-title="Annual membership" data-info-body="Annual membership was paid on 12 Jan. This app only shows the record."><div><strong>Annual membership</strong><span>Paid · 12 Jan</span></div><span class="chev">›</span></button>' +
-        '<button class="card" type="button" data-info-title="Outstanding" data-info-body="There is no outstanding amount on this membership."><div><strong>Outstanding</strong><span>None</span></div><span class="chev">›</span></button></div>';
+      const member = membership();
+      return header("Payments", { back: true }) + '<div class="body"><p class="sub">Read only. Nothing is paid in this app.</p><div class="card"><strong>' + esc(member.plan) + '</strong><span>' + (member.active ? "Paid · 12 Jan" : "Renewal due") + '</span></div><div class="card"><strong>Outstanding</strong><span>' + (member.active ? "None" : "Monthly renewal") + "</span></div></div>";
     }
     function profile() {
-      const member = membership();
-      return header("Profile") +
-        '<div class="body"><section class="member"><div class="photo" style="background-image:url(assets/photos/entrance.jpg)"><span class="chip">ACTIVE</span></div><div class="pad"><p class="branch">' + esc(state.branch) + '</p><h2>Meera Shah</h2><div class="facts"><span>' + esc(member.plan) + '</span><span>+91 98450 11220</span></div></div></section>' +
-        '<button class="card" type="button" data-go="branch-switch"><div><strong>Branch</strong><span>' + esc(state.branch) + '</span></div><span class="chev">›</span></button>' +
-        '<button class="card" type="button" data-go="payments"><div><strong>Payments</strong><span>View summary</span></div><span class="chev">›</span></button>' +
-        '<button class="card" type="button" data-go="classes"><div><strong>Classes</strong><span>Schedule and bookings</span></div><span class="chev">›</span></button>' +
-        '<button class="card" type="button" data-go="notifications"><div><strong>Notifications</strong><span>Session reminders</span></div><span class="chev">›</span></button>' +
-        '<button class="ghost" type="button" data-action="sign-out">Sign out</button></div>' + tabs("profile");
+      return header("Profile", { theme: true }) + '<div class="body"><div class="hero" style="background-image:url(assets/photos/entrance.jpg)"><h2>Meera Shah</h2><p class="sub">' + esc(state.branch) + '</p></div>' +
+        '<div class="card"><strong>Meera Shah</strong><span>+91 98450 11220 · ' + esc(membership().plan) + '</span></div>' +
+        '<button class="card" type="button" data-go="membership"><strong>Membership details</strong><span>Plan, validity, and status</span></button>' +
+        '<button class="card" type="button" data-go="payments"><strong>Payments</strong><span>Summary and dues</span></button>' +
+        '<button class="card" type="button" data-go="notifications"><strong>Notifications</strong><span>Session reminders</span></button>' +
+        '<p class="sub">Color palette</p>' +
+        '<button class="choice" type="button" data-theme="studio"><strong>Studio Bright Citron</strong><span>Bright citron accents</span><div class="swatch"><i style="background:#101412"></i><i style="background:#BAF65B"></i><i style="background:#78D83C"></i></div></button>' +
+        '<button class="choice" type="button" data-theme="nova"><strong>Nova Deep Green</strong><span>Deep green accents</span><div class="swatch"><i style="background:#0D1713"></i><i style="background:#246B43"></i><i style="background:#38895A"></i></div></button>' +
+        '<button class="ghost" type="button" data-go="branch-switch">Switch branch</button><button class="ghost" type="button" data-action="reset">Reset demo</button><button class="ghost" type="button" data-action="sign-out">Sign out</button></div>' + tabs("profile");
     }
     function branchSwitch() {
-      return header("Branch", { back: true }) +
-        '<div class="body"><p class="sub">Switch the branch you are viewing.</p>' +
-        '<button class="choice" type="button" data-branch="Iron District"><strong>Iron District</strong><span>' + (state.branch === "Iron District" ? "Current" : "Annual · Active") + "</span></button>" +
-        '<button class="choice" type="button" data-branch="Lake Club"><strong>Lake Club</strong><span>' + (state.branch === "Lake Club" ? "Current" : "Monthly · Active") + "</span></button></div>";
+      return header("Branch", { back: true }) + '<div class="body"><button class="choice" type="button" data-branch="Iron District"><strong>Iron District</strong><span>' + (state.branch === "Iron District" ? "Current" : "Annual · Active") + '</span></button><button class="choice" type="button" data-branch="Lake Club"><strong>Lake Club</strong><span>' + (state.branch === "Lake Club" ? "Current" : "Monthly · Expired") + "</span></button></div>";
     }
     function notifications() {
-      return header("Notifications", { back: true }) +
-        '<div class="body"><button class="card" type="button" data-go="pt"><div><strong>PT session</strong><span>' + esc(state.pt === "awaiting" ? "Anjali marked a session done" : "Upper body · " + ptLabel()) + '</span></div><span class="chev">›</span></button>' +
-        '<button class="card" type="button" data-go="class-yoga"><div><strong>Class reminder</strong><span>Morning Yoga Flow · 6:30</span></div><span class="chev">›</span></button></div>';
+      return header("Notifications", { back: true }) + '<div class="body">' + state.notices.map(function (item) {
+        const goTo = item.indexOf("PT") === 0 ? "pt" : "class-yoga";
+        return '<button class="card" type="button" data-go="' + goTo + '"><strong>' + esc(item.split(" · ")[0]) + '</strong><span>' + esc(item) + "</span></button>";
+      }).join("") + "</div>";
     }
     function staff() {
-      return header("Staff", { back: true }) +
-        '<div class="body"><p class="sub">In the real app, your login decides the screens. This demo lets you open each staff view.</p>' +
-        '<button class="choice" type="button" data-staff="trainer"><strong>Trainer</strong><span>Members, plans, PT</span></button>' +
-        '<button class="choice" type="button" data-staff="manager"><strong>Manager</strong><span>Branch view and PT denials</span></button>' +
+      return header("Staff entry", { back: true }) + '<div class="body"><div class="hero" style="background-image:url(assets/photos/reception.jpg)"><h2>Staff entry</h2><p class="sub">Choose a role, then open the matching account.</p></div>' +
+        '<button class="choice" type="button" data-staff="trainer"><strong>Trainer</strong><span>Anjali · Members, plans, PT</span></button>' +
+        '<button class="choice" type="button" data-staff="manager"><strong>Manager</strong><span>Iron District branch view</span></button>' +
         '<button class="choice" type="button" data-staff="admin"><strong>Branch Admin</strong><span>View-only performance</span></button></div>';
     }
     function trainer() {
-      const ptDetail = state.pt === "scheduled" ? "1 session still to mark done" : state.pt === "awaiting" ? "1 awaiting member approval" : "Status: " + state.pt;
-      return header("Trainer", { back: true }) +
-        '<div class="body"><p class="sub">Iron District · Today</p>' +
-        '<button class="card" type="button" data-go="trainer-member"><i class="thumb" style="background-image:url(assets/photos/entrance.jpg)"></i><div><strong>Meera Shah</strong><span>Upper body · PT today</span></div><span class="chev">›</span></button>' +
-        '<button class="card" type="button" data-go="trainer-plan"><div><strong>Assign a plan</strong><span>Workout or diet</span></div><span class="chev">›</span></button>' +
-        '<button class="card" type="button" data-go="trainer-pt"><div><strong>PT sessions</strong><span>' + esc(ptDetail) + '</span></div><span class="chev">›</span></button></div>';
+      return header("Trainer", { theme: true }) + '<div class="body"><p class="sub">Anjali · Today · assigned members and PT</p>' +
+        '<div class="tiles"><div class="tile on"><b>1</b><span>Assigned members</span></div><div class="tile"><b>1</b><span>Upcoming PT</span></div><div class="tile"><b>' + (state.pt === "awaiting" ? "1" : "0") + '</b><span>Awaiting</span></div></div>' +
+        '<button class="card" type="button" data-go="trainer-member"><strong>Meera Shah</strong><span>' + esc(state.assignedPlan) + " · " + ptLeft() + ' PT left</span></button>' +
+        '<button class="card" type="button" data-go="trainer-pt"><strong>PT sessions</strong><span>' + esc(ptLabel()) + " · Mira covers this session</span></button>" +
+        '<button class="primary" type="button" data-go="trainer-plan">Create workout plan</button>' +
+        '<button class="ghost" type="button" data-go="trainer-diet">Create diet plan</button>' +
+        '<button class="card" type="button" data-action="remind"><strong>Send reminder</strong><span>' + (state.reminderSent ? "Reminder recorded" : "One-way session reminder") + "</span></button></div>" +
+        staffTabs("trainer", [["trainer","Home",icons.home],["trainer-member","Members",icons.members],["trainer-plan","Plans",icons.plans],["trainer-pt","PT",icons.pt]]);
     }
     function trainerMember() {
-      return header("Meera Shah", { back: true }) +
-        '<div class="body"><div class="card"><div><strong>Plan</strong><span>Upper body strength</span></div></div><div class="card"><div><strong>Last visit</strong><span>' + (state.checkedIn ? "Today · 6:12 pm" : "Not in yet") + '</span></div></div><div class="card"><div><strong>PT</strong><span>' + esc(ptLabel()) + "</span></div></div></div>";
+      return header("Meera Shah", { back: true, theme: true }) + '<div class="body"><div class="card"><strong>Plan</strong><span>' + esc(state.assignedPlan) + " · " + esc(state.assignedDiet) + '</span></div><div class="card"><strong>Last visit</strong><span>' + (state.checkedIn ? "Today · 6:12 pm" : "Not in yet") + '</span></div><div class="card"><strong>Workout record</strong><span>' + (state.workoutDone ? "Upper body logged today" : "No workout logged yet") + '</span></div><div class="card"><strong>Progress</strong><span>Bench press · 40 kg · Waist 71 cm</span></div><div class="card"><strong>Photos</strong><span>No progress photos on file</span></div><div class="card"><strong>PT</strong><span>' + esc(ptLabel()) + "</span></div></div>";
     }
     function trainerPlan() {
-      return header("Assign plan", { back: true }) +
-        '<div class="body"><p class="sub">Demo only. A real plan is saved in Nova.</p><label class="field">Plan name<input value="Upper body strength" readonly /></label><button class="primary" type="button" data-back>Done</button></div>';
+      return header("Workout plan", { back: true, theme: true }) + '<div class="body"><p class="sub">Create or update the plan, then assign it. Meera sees it after you save.</p><label class="field">Workout plan<input id="planName" value="' + esc(state.assignedPlan) + '" /></label><div class="card"><strong>Exercises</strong><span>Bench press 4 × 8 · Row 4 × 10 · Shoulder press 3 × 10</span></div><button class="primary" type="button" data-action="assign-plan">Assign to Meera</button></div>';
+    }
+    function trainerDiet() {
+      return header("Diet plan", { back: true, theme: true }) + '<div class="body"><p class="sub">Create or update the diet, then assign it.</p><label class="field">Diet plan<input id="dietName" value="' + esc(state.assignedDiet) + '" /></label><div class="card"><strong>Meals</strong><span>Breakfast · Lunch · Dinner</span></div><button class="primary" type="button" data-action="assign-diet">Assign to Meera</button></div>';
     }
     function trainerPt() {
-      let body = '<p class="sub">Meera Shah · Upper body</p>';
-      if (state.pt === "scheduled") body += '<button class="primary" type="button" data-action="trainer-complete">Mark done</button><p class="note">The member still has to approve it.</p>';
-      else if (state.pt === "awaiting") body += '<p class="ok">Marked done. Waiting for Meera to approve.</p>';
+      let body = '<p class="sub">Meera Shah · Upper body · Thursday 5:00 pm</p><div class="card"><strong>Package</strong><span>8 sessions · ' + ptLeft() + ' remaining</span></div><div class="card"><strong>Session trainer</strong><span>Mira covers this session</span></div>';
+      if (state.pt === "scheduled") body += '<button class="primary" type="button" data-action="trainer-complete">Mark done</button>';
       else body += '<p class="ok">Status: ' + esc(state.pt) + "</p>";
-      return header("PT", { back: true }) + '<div class="body">' + body + "</div>";
+      return header("PT", { back: true, theme: true }) + '<div class="body">' + body + "</div>";
     }
     function manager() {
-      return header("Manager", { back: true }) +
-        '<div class="body"><p class="sub">Iron District</p><div class="statgrid">' +
-        '<button class="stat" type="button" data-info-title="Active members" data-info-body="186 members are active at Iron District. This screen is view only."><b>186</b><span>Active members</span></button>' +
-        '<button class="stat" type="button" data-info-title="Check-ins today" data-info-body="42 members have checked in at Iron District today."><b>42</b><span>Check-ins today</span></button></div>' +
-        '<button class="card" type="button" data-info-title="Collections" data-info-body="Collections are shown for review. A manager cannot change a payment here."><div><strong>Collections</strong><span>View only</span></div><span class="chev">›</span></button>' +
-        '<button class="card" type="button" data-go="manager-pt"><div><strong>Denied PT sessions</strong><span>' + (state.pt === "denied" && !state.denialResolved ? "1 needs review" : "None open") + '</span></div><span class="chev">›</span></button></div>';
+      return header("Manager", { theme: true }) + '<div class="body"><p class="sub">Iron District · Manager overview</p>' +
+        '<div class="days"><button type="button" data-range="This week" class="' + (state.managerRange === "This week" ? "on" : "") + '">Week</button><button type="button" data-range="This month" class="' + (state.managerRange === "This month" ? "on" : "") + '">Month</button></div>' +
+        '<div class="tiles"><button class="tile on" type="button" data-go="manager-members"><b>186</b><span>Active members</span></button><button class="tile" type="button" data-go="attendance-staff"><b>42</b><span>Check-ins</span></button><button class="tile" type="button" data-go="manager-sales"><b>View</b><span>Collections</span></button></div>' +
+        '<div class="card"><strong>Sales vs collections</strong><span>' + esc(state.managerRange) + ' · Sales ₹34,000 · Collections ₹32,500</span><div class="chart"><div><b style="height:78%"></b><span>Jan</span></div><div><b style="height:52%"></b><span>Feb</span></div><div><b style="height:28%"></b><span>Mar</span></div></div></div>' +
+        '<button class="card" type="button" data-go="manager-members"><strong>Member overview</strong><span>Active, expired, expiring</span></button>' +
+        '<button class="card" type="button" data-go="manager-leads"><strong>Leads</strong><span>Pipeline and follow-ups</span></button>' +
+        '<button class="card" type="button" data-go="manager-sales"><strong>Sales and collections</strong><span>Daily and membership summaries</span></button>' +
+        '<button class="card" type="button" data-go="manager-ptsum"><strong>PT summary</strong><span>Sessions and trainer counts</span></button>' +
+        '<button class="card" type="button" data-go="manager-staff"><strong>Staff and branch</strong><span>Performance</span></button>' +
+        '<button class="card" type="button" data-go="manager-pt"><strong>Denied PT sessions</strong><span>' + (state.pt === "denied" && !state.denialResolved ? "1 needs review" : "None open") + "</span></button></div>" +
+        staffTabs("manager", [["manager","Home",icons.home],["manager-members","Members",icons.members],["manager-leads","Leads",icons.leads],["manager-ptsum","PT",icons.pt]]);
     }
     function managerPt() {
       let body = '<p class="sub">Meera Shah · Upper body</p>';
       if (state.denialResolved) body += '<p class="ok">Changed to approved. Reason recorded.</p>';
       else if (state.pt !== "denied") body += '<p class="sub">No denied session is waiting.</p>';
-      else body += '<p class="err">Denied. ' + esc(state.denyReason) + '</p><label class="field">Reason for resolving<textarea id="resolve">' + esc(state.resolveDraft) + "</textarea></label>" + (state.error ? '<p class="err">' + esc(state.error) + "</p>" : "") + '<button class="primary" type="button" data-action="resolve-denial">Mark approved</button>';
-      return header("Denial", { back: true }) + '<div class="body">' + body + "</div>";
+      else body += '<p class="err">Denied. ' + esc(state.denyReason) + '</p><button class="ghost" type="button" data-action="agree">Record member agreement</button>' + (state.agreed ? '<p class="ok">Agreement recorded. Contact happens outside this app.</p>' : '<p class="note">Contact happens outside the app. Record the agreement here.</p>') + '<label class="field">Reason for resolving<textarea id="resolve">' + esc(state.resolveDraft) + '</textarea></label>' + (state.error ? '<p class="err">' + esc(state.error) + '</p>' : '') + '<button class="primary" type="button" data-action="resolve-denial">Mark approved</button>';
+      return header("Denial", { back: true, theme: true }) + '<div class="body">' + body + "</div>";
     }
     function admin() {
-      return header("Branch Admin", { back: true }) +
-        '<div class="body"><p class="sub">View only · ' + esc(state.branch) + '</p><div class="statgrid">' +
-        '<button class="stat" type="button" data-info-title="Active members" data-info-body="186 members are active at ' + esc(state.branch) + '. Branch Admin can view this and cannot change it."><b>186</b><span>Active members</span></button>' +
-        '<button class="stat" type="button" data-info-title="Retention" data-info-body="Retention is shown for ' + esc(state.branch) + '. Branch Admin cannot edit it."><b>View</b><span>Retention</span></button></div>' +
-        '<button class="card" type="button" data-info-title="PT revenue" data-info-body="PT revenue is shown for ' + esc(state.branch) + '. Branch Admin cannot edit it."><div><strong>PT revenue</strong><span>View only</span></div><span class="chev">›</span></button>' +
-        '<button class="ghost" type="button" data-go="branch-switch">Switch branch</button></div>';
+      return header("Branch Admin", { theme: true }) + '<div class="body"><p class="sub">View only · ' + esc(state.branch) + '</p>' +
+        '<div class="days"><button type="button" data-branch="Iron District" class="' + (state.branch === "Iron District" ? "on" : "") + '">Iron District</button><button type="button" data-branch="Lake Club" class="' + (state.branch === "Lake Club" ? "on" : "") + '">Lake Club</button></div>' +
+        '<div class="tiles"><div class="tile on"><b>186</b><span>Active members</span></div><div class="tile"><b>₹32,500</b><span>Collections</span></div><div class="tile"><b>28%</b><span>PT use</span></div></div>' +
+        '<div class="card"><strong>Revenue trend</strong><span>Sales ₹34,000 · collections ₹32,500</span><div class="chart"><div><b style="height:78%"></b><span>Jan</span></div><div><b style="height:52%"></b><span>Feb</span></div><div><b style="height:28%"></b><span>Mar</span></div></div></div>' +
+        '<div class="card"><strong>Retention snapshot</strong><span>74% retained · PT utilisation 28%</span></div>' +
+        '<button class="card" type="button" data-go="admin-sales"><strong>Sales and collections</strong><span>Revenue trends</span></button>' +
+        '<button class="card" type="button" data-go="admin-members"><strong>Membership insights</strong><span>Growth and retention</span></button>' +
+        '<button class="card" type="button" data-go="admin-pt"><strong>PT insights</strong><span>Revenue and utilisation</span></button>' +
+        '<button class="card" type="button" data-go="admin-kpis"><strong>Analytics</strong><span>Key performance indicators</span></button></div>' +
+        staffTabs("admin", [["admin","KPIs",icons.progress],["admin-members","Retention",icons.members],["admin-sales","Revenue",icons.leads],["admin-pt","PT",icons.pt]]);
     }
-    function info() {
-      return header(state.infoTitle || "Details", { back: true }) + '<div class="body"><p class="sub">' + esc(state.infoBody) + "</p></div>";
+    function membershipDetails() {
+      const member = membership();
+      return header("Membership", { back: true }) + '<div class="body"><div class="card"><strong>' + esc(member.plan) + '</strong><span>' + esc(member.status) + " · " + esc(state.branch) + '</span></div><div class="card"><strong>Validity</strong><span>' + esc(member.days) + '</span></div><div class="card"><strong>Member</strong><span>Meera Shah</span></div></div>';
+    }
+    function attendance() {
+      return header("Attendance", { back: true }) + '<div class="body">' + (state.checkedIn ? '<div class="card"><strong>Today · 6:12 pm</strong><span>' + esc(state.branch) + '</span></div>' : '') + '<div class="card"><strong>This week</strong><span>4 visits</span></div><div class="card"><strong>Monday</strong><span>Iron District · 7:10 am</span></div></div>';
+    }
+    function detailScreen(title, lines) {
+      return header(title, { back: true, theme: true }) + '<div class="body">' + lines.map(function (line) { return '<div class="card"><strong>' + esc(line[0]) + '</strong><span>' + esc(line[1]) + '</span></div>'; }).join("") + "</div>";
+    }
+    function managerPtSum() {
+      return header("PT summary", { back: true, theme: true }) + '<div class="body"><div class="days"><button type="button" data-range="This week" class="' + (state.managerRange === "This week" ? "on" : "") + '">Week</button><button type="button" data-range="This month" class="' + (state.managerRange === "This month" ? "on" : "") + '">Month</button></div><div class="card"><strong>' + esc(state.managerRange) + '</strong><span>Assigned 18 · Completed 11 · Approved 8 · Denied 1 · Awaiting ' + (state.pt === "awaiting" ? "1" : "2") + '</span></div><div class="card"><strong>Anjali</strong><span>Awaiting approval: ' + (state.pt === "awaiting" ? "1" : "0") + '</span></div><div class="card"><strong>PT sales</strong><span>View only · 12 active PT members</span></div></div>';
     }
     function render() {
+      document.body.dataset.theme = state.theme;
       const screens = {
-        welcome: welcome, phone: phone, otp: otp, branch: branch, home: home, checkin: checkin, checkinResult: checkinResult,
-        workout: workout,
-        plan: function () { return plan("Upper body strength", "45 min · Strength", [["Bench press", "4 × 8"], ["Row", "4 × 10"], ["Shoulder press", "3 × 10"]]); },
-        "plan-lower": function () { return plan("Lower body strength", "50 min · Strength", [["Squat", "4 × 8"], ["Lunge", "3 × 10"], ["Calf raise", "3 × 12"]]); },
-        "plan-mobility": function () { return plan("Mobility and recovery", "20 min · Mobility", [["Hip opener", "2 × 8"], ["Thoracic rotation", "2 × 8"], ["Breathing", "3 min"]]); },
+        splash: splash, welcome: welcome, phone: phone, otp: otp, branch: branch, home: home, checkin: checkin, checkinResult: checkinResult, workout: workout,
+        membership: membershipDetails, attendance: attendance, "attendance-staff": attendance,
+        "manager-members": function () { return detailScreen("Members", [["Active", "186"], ["Expiring", "12"], ["Expired", "9"]]); },
+        "manager-leads": function () { return detailScreen("Leads", [["Open leads", "24"], ["Follow-ups due", "6"], ["Converted", "11"]]); },
+        "manager-sales": function () { return detailScreen("Sales", [["Daily sales", "₹4,200"], ["Membership sales", "₹18,000"], ["Collections", "₹32,500"]]); },
+        "manager-ptsum": managerPtSum,
+        "manager-staff": function () { return detailScreen("Performance", [["Anjali", "PT sessions on track"], ["Mira", "Covering one session"], ["Branch", "42 check-ins today"]]); },
+        "admin-sales": function () { return detailScreen("Sales trends", [["Sales", "₹34,000"], ["Revenue", "View only"], ["Collections", "₹32,500"]]); },
+        "admin-members": function () { return detailScreen("Membership", [["Active members", "186"], ["Growth", "6 this month"], ["Retention", "74%"]]); },
+        "admin-pt": function () { return detailScreen("PT insights", [["PT revenue", "View only"], ["Utilisation", "28%"]]); },
+        "admin-kpis": function () { return detailScreen("Analytics", [["Active members", "186"], ["Check-ins today", "42"], ["Retention", "74%"], ["PT utilisation", "28%"]]); },
+        "plan-lower": function () { return simplePlan("Lower body strength", [["Squat","4 × 8"],["Lunge","3 × 10"],["Calf raise","3 × 12"]]); },
+        "plan-mobility": function () { return simplePlan("Mobility and recovery", [["Hip opener","2 × 8"],["Thoracic rotation","2 × 8"]]); },
+        plan: function () { return workout(); },
         diet: diet, history: history, classes: classes,
-        "class-yoga": function () { return classDetail("yoga", "Morning Yoga Flow", state.day === "Sat" ? "8:00" : "6:30", "Anjali"); },
-        "class-hiit": function () { return classDetail("hiit", "HIIT Express", "6:00 pm", "Rahul"); },
-        "class-strength": function () { return classDetail("strength", "Strength foundations", "7:00 am", "Anjali"); },
+        "class-yoga": function () { return classDetail("yoga", "Morning Yoga Flow", state.day === "Sat" ? "8:00" : "6:30"); },
+        "class-hiit": function () { return classDetail("hiit", "HIIT Express", "6:00 pm"); },
+        "class-strength": function () { return classDetail("strength", "Strength foundations", "7:00 am"); },
         pt: pt, progress: progress, payments: payments, profile: profile, "branch-switch": branchSwitch, notifications: notifications,
-        staff: staff, trainer: trainer, "trainer-member": trainerMember, "trainer-plan": trainerPlan, "trainer-pt": trainerPt,
-        manager: manager, "manager-pt": managerPt, admin: admin, info: info
+        staff: staff, trainer: trainer, "trainer-member": trainerMember, "trainer-plan": trainerPlan, "trainer-diet": trainerDiet, "trainer-pt": trainerPt, manager: manager, "manager-pt": managerPt, admin: admin
       };
-      const app = document.getElementById("app");
-      app.innerHTML = (screens[state.screen] || welcome)();
-      const body = app.querySelector(".body");
-      if (body) body.scrollTop = 0;
-    }
-    function resetDemo() {
-      state.screen = "welcome"; state.stack = []; state.phone = ""; state.otp = ""; state.error = "";
-      state.branch = "Iron District"; state.checkedIn = false; state.camera = "ask"; state.day = "Thu";
-      state.bookings = { yoga: "open", hiit: "full", strength: "booked" }; state.workoutDone = false;
-      state.pt = "scheduled"; state.denyReason = ""; state.denyDraft = ""; state.resolveDraft = "";
-      state.staffRole = ""; state.denialResolved = false; state.infoTitle = ""; state.infoBody = "";
+      document.getElementById("app").innerHTML = (screens[state.screen] || welcome)();
+      if (state.screen === "splash") {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        clearTimeout(window.__splash);
+        window.__splash = setTimeout(function () { state.screen = "welcome"; render(); }, reduce ? 0 : 700);
+      }
     }
     document.getElementById("app").addEventListener("click", function (event) {
       const target = event.target.closest("button");
       if (!target) return;
       if (target.hasAttribute("data-back")) { back(); return; }
-      if (target.dataset.infoTitle) { state.infoTitle = target.dataset.infoTitle; state.infoBody = target.dataset.infoBody; go("info"); return; }
-      if (target.dataset.go) { if (target.dataset.go === "phone" || target.dataset.go === "staff") state.staffRole = ""; go(target.dataset.go); return; }
+      if (target.dataset.theme) { state.theme = target.dataset.theme; render(); return; }
+      if (target.dataset.go) { if (target.dataset.go === "phone" || target.dataset.go === "staff") state.staffRole = ""; go(target.dataset.go === "plan" ? "workout" : target.dataset.go); return; }
       if (target.dataset.tab) { state.stack = []; go(target.dataset.tab, false); return; }
       if (target.dataset.day) { state.day = target.dataset.day; render(); return; }
+      if (target.dataset.range) { state.managerRange = target.dataset.range; render(); return; }
       if (target.dataset.branch) {
         state.branch = target.dataset.branch;
-        if (state.screen === "branch-switch" && state.staffRole === "admin") { state.stack = ["staff"]; go("admin", false); }
-        else { state.stack = []; go("home", false); }
+        if (state.staffRole === "admin") { render(); return; }
+        state.stack = [];
+        go("home", false);
         return;
       }
       if (target.dataset.staff) { state.staffRole = target.dataset.staff; go(target.dataset.staff); return; }
       if (target.dataset.book) { const id = target.dataset.book; state.bookings[id] = state.bookings[id] === "full" ? "waitlist" : "booked"; render(); return; }
       if (target.dataset.cancel) { const id = target.dataset.cancel; state.bookings[id] = id === "hiit" ? "full" : "open"; render(); return; }
       const action = target.dataset.action;
-      if (action === "send-otp") {
-        state.phone = (document.getElementById("phone").value || "").replace(/\D/g, "");
-        if (state.phone !== MEMBER_PHONE) { state.error = "No membership found, please contact your business."; render(); return; }
-        go("otp"); return;
-      }
-      if (action === "verify-otp") {
-        state.otp = (document.getElementById("otp").value || "").trim();
-        if (state.otp !== DEMO_OTP) { state.error = "That code does not match. Try 123456 in this demo."; render(); return; }
-        state.staffRole = ""; go("branch"); return;
-      }
-      if (action === "allow-camera") { state.camera = "on"; state.error = ""; render(); return; }
+      if (action === "send-otp") { state.phone = (document.getElementById("phone").value || "").replace(/\D/g, ""); if (state.phone !== MEMBER_PHONE) { state.error = "No membership found, please contact your business."; render(); return; } go("otp"); return; }
+      if (action === "verify-otp") { state.otp = (document.getElementById("otp").value || "").trim(); if (state.otp !== DEMO_OTP) { state.error = "That code does not match. Try 123456 in this demo."; render(); return; } go("branch"); return; }
+      if (action === "allow-camera") { state.camera = "on"; render(); return; }
       if (action === "deny-camera") { state.camera = "denied"; render(); return; }
       if (action === "scan-bad") { state.error = "This code is not a branch check-in code."; render(); return; }
-      if (action === "scan-ok") { if (state.checkedIn) { state.error = "You are already checked in today."; render(); return; } state.checkedIn = true; go("checkinResult"); return; }
+      if (action === "scan-wrong") { state.error = "This code belongs to another branch."; render(); return; }
+      if (action === "scan-ok") { if (!membership().active) { state.error = "This membership is expired."; render(); return; } if (state.checkedIn) { state.error = "You are already checked in today."; render(); return; } state.checkedIn = true; go("checkinResult"); return; }
+      if (action === "assign-plan") { const field = document.getElementById("planName"); state.assignedPlan = field && field.value.trim() ? field.value.trim() : state.assignedPlan; back(); return; }
+      if (action === "assign-diet") { const field = document.getElementById("dietName"); state.assignedDiet = field && field.value.trim() ? field.value.trim() : state.assignedDiet; back(); return; }
+      if (action === "remind") { state.reminderSent = true; note("PT reminder · Upper body · Thursday 5:00 pm"); render(); return; }
+      if (action === "agree") { state.agreed = true; render(); return; }
       if (action === "complete-workout") { state.workoutDone = true; render(); return; }
-      if (action === "approve-pt") { state.pt = "approved"; render(); return; }
-      if (action === "deny-pt") {
-        const field = document.getElementById("deny");
-        state.denyDraft = field ? field.value : "";
-        if (!state.denyDraft.trim()) { state.error = "A denial needs a reason."; render(); return; }
-        state.pt = "denied"; state.denyReason = state.denyDraft.trim(); state.error = ""; render(); return;
-      }
-      if (action === "trainer-complete") { if (state.pt === "scheduled") state.pt = "awaiting"; render(); return; }
-      if (action === "resolve-denial") {
-        const field = document.getElementById("resolve");
-        state.resolveDraft = field ? field.value : "";
-        if (!state.resolveDraft.trim()) { state.error = "Record why this denial is being approved."; render(); return; }
-        state.denialResolved = true; state.pt = "approved"; state.error = ""; render(); return;
-      }
-      if (action === "sign-out") { state.stack = []; state.phone = ""; state.otp = ""; state.error = ""; state.staffRole = ""; state.screen = "welcome"; render(); return; }
-      if (action === "reset-demo") { resetDemo(); render(); }
+      if (action === "approve-pt") { state.pt = "approved"; note("PT approved · One session used"); render(); return; }
+      if (action === "deny-pt") { state.denyDraft = document.getElementById("deny").value || ""; if (!state.denyDraft.trim()) { state.error = "A denial needs a reason."; render(); return; } state.pt = "denied"; state.denyReason = state.denyDraft.trim(); note("PT denied · " + state.denyReason); render(); return; }
+      if (action === "trainer-complete") { if (state.pt === "scheduled") { state.pt = "awaiting"; note("PT awaiting approval · Upper body"); } render(); return; }
+      if (action === "resolve-denial") { state.resolveDraft = document.getElementById("resolve").value || ""; if (!state.agreed) { state.error = "Record the member agreement first."; render(); return; } if (!state.resolveDraft.trim()) { state.error = "Record why this denial is being approved."; render(); return; } state.denialResolved = true; state.pt = "approved"; note("PT approved after review"); render(); return; }
+      if (action === "reset") { const theme = state.theme; Object.keys(state).forEach(function (key) { delete state[key]; }); Object.assign(state, JSON.parse(JSON.stringify(initial)), { theme: theme, screen: "welcome" }); render(); return; }
+      if (action === "sign-out") { state.screen = "welcome"; state.stack = []; state.staffRole = ""; render(); }
     });
-    document.getElementById("app").addEventListener("keydown", function (event) {
-      if (event.key !== "Enter") return;
-      const button = document.querySelector(state.screen === "phone" ? '[data-action="send-otp"]' : state.screen === "otp" ? '[data-action="verify-otp"]' : "");
-      if (button) button.click();
-    });
+    if (sessionStorage.getItem("fh-opened")) state.screen = "welcome";
+    else sessionStorage.setItem("fh-opened", "1");
     render();
   </script>
 </body>
