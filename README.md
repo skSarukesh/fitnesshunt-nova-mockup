@@ -4,7 +4,9 @@ This is a clickable mockup of the FitnessHunt Nova member and staff app. It is a
 
 ## Open it on a phone
 
-The easiest way is the web link. Send friends the GitHub Pages link from this repo.
+Send friends this link: https://sksarukesh.github.io/fitnesshunt-nova-mockup/
+
+The files are also on GitHub: https://github.com/skSarukesh/fitnesshunt-nova-mockup
 
 **iPhone**
 1. Open the link in Safari.
@@ -16,7 +18,11 @@ The easiest way is the web link. Send friends the GitHub Pages link from this re
 2. Tap Continue as member.
 3. Use mobile number `9845011220` and code `123456`.
 
-A downloaded HTML file is less reliable. iPhone Files usually will not run this mockup as an app. Android can open `index.html` in Chrome if the `fonts` folder stays next to it. Prefer the link.
+A downloaded file is the backup. On GitHub, tap Code, then Download ZIP, and send that ZIP.
+
+On Android, unzip it and open `index.html` in Chrome. Keep the `fonts` folder next to `index.html`.
+
+On iPhone, a downloaded HTML file usually will not run as an app. Use the link in Safari.
 
 ## Demo login
 
