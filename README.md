@@ -1,6 +1,6 @@
 # FitnessHunt Nova mockup
 
-This is a clickable mockup of the FitnessHunt Nova member and staff app. It is a demo, not the live product.
+This is a clickable mockup of the FitnessHunt Nova member and staff app. It uses the Nova Ember look: warm white, ember buttons, and a photo membership card. It is a demo, not the live product.
 
 ## Open it on a phone
 
